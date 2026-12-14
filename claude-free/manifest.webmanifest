@@ -1,0 +1,14 @@
+{
+  "name": "Claude Free — OmniRoute Chat",
+  "short_name": "Claude Free",
+  "description": "A private chat interface for your OmniRoute server.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11120f",
+  "theme_color": "#11120f",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
