@@ -80,6 +80,8 @@
 
   async function request(path, body = undefined, base = endpoint, token = apiKey) {
     let response;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
     try {
       response = await fetch(`${base.replace(/\/+$/, "")}/${path}`, {
         method: body ? "POST" : "GET",
@@ -88,10 +90,16 @@
           ...(body ? { "Content-Type": "application/json" } : {})
         },
         ...(body ? { body: JSON.stringify(body) } : {}),
-        cache: "no-store"
+        cache: "no-store",
+        signal: controller.signal
       });
-    } catch {
+    } catch (error) {
+      if (error?.name === "AbortError") {
+        throw new Error("OmniRoute did not respond within 20 seconds. Check the server route and try again.");
+      }
       throw new Error("The server could not be reached from this browser. Check the tunnel and allow this web app’s origin in OmniRoute CORS settings.");
+    } finally {
+      window.clearTimeout(timeout);
     }
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
